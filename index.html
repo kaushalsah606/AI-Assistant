@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your-Business-Name - Professional AI Assistant">
+    <meta name="author" content="Your Team Name">
+    <title>Your-Business-Name - AI Assistant</title>
+    
+    <style>
+        /**
+         * TSC Tayari AI - Complete Stylesheet
+         * Professional styling for AI Assistant interface
+         */
+
+        /* ===================================
+           Global Styles & Reset
+           =================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: transparent;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ===================================
+           Container & Layout
+           =================================== */
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ai-form {
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            margin: 0;
+            position: relative;
+            gap: 10px;
+        }
+
+        .input-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 0;
+            background: transparent;
+        }
+
+        /* ===================================
+           Chat Box Styles
+           =================================== */
+        .chat-box {
+            width: 100%;
+            padding: 20px;
+            font-size: 16px;
+            border: 1px solid var(--border-color, #e0e0e0);
+            border-radius: 8px;
+            background: var(--background-color, white);
+            color: var(--text-color, #333);
+            resize: vertical;
+            min-height: 60px;
+            max-height: 500px;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-y: auto;
+        }
+
+        .chat-box:focus {
+            border-color: var(--primary-color, #8bc34a);
+            box-shadow: 0 0 0 3px rgba(139, 195, 74, 0.1);
+        }
+
+        .chat-box::placeholder {
+            color: var(--placeholder-color, #999);
+        }
+
+        .chat-box:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            background: #f9f9f9;
+        }
+
+        /* ===================================
+           Button Styles
+           =================================== */
+        .ask-button {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary-color, #8bc34a) 0%, var(--primary-dark, #7cb342) 100%);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            width: 100%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .ask-button:hover {
+            background: linear-gradient(135deg, var(--primary-light, #9ccc65) 0%, var(--primary-color, #8bc34a) 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .ask-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .ask-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .clear-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--background-color, white);
+            border: 1px solid var(--border-color, #e0e0e0);
+            font-size: 14px;
+            color: var(--text-light, #666);
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        .clear-button:hover {
+            background: var(--background-light, #f5f5f5);
+            color: var(--text-color, #333);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .clear-button:active {
+            transform: scale(0.98);
+        }
+
+        /* ===================================
+           Utility Classes
+           =================================== */
+        .hidden {
+            display: none !important;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===================================
+           Responsive Design
+           =================================== */
+        @media (max-width: 768px) {
+            .chat-box {
+                padding: 15px;
+                font-size: 14px;
+            }
+            
+            .input-container {
+                padding: 0;
+            }
+            
+            .ask-button {
+                width: 100%;
+                padding: 12px;
+                font-size: 14px;
+            }
+            
+            .clear-button {
+                top: 5px;
+                right: 5px;
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chat-box {
+                padding: 12px;
+                font-size: 14px;
+                min-height: 50px;
+            }
+            
+            .ask-button {
+                padding: 10px;
+                font-size: 13px;
+            }
+        }
+
+        /* ===================================
+           Loading State
+           =================================== */
+        .loading {
+            position: relative;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid var(--primary-color, #8bc34a);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: translateY(-50%) rotate(0deg); }
+            100% { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        /* ===================================
+           Scrollbar Styling
+           =================================== */
+        .chat-box::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-box::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .chat-box::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+
+        .chat-box::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        /* ===================================
+           CSS Variables for Theme Customization
+           =================================== */
+        :root {
+            --primary-color: #8bc34a;
+            --primary-dark: #7cb342;
+            --primary-light: #9ccc65;
+            --border-color: #e0e0e0;
+            --text-color: #333;
+            --text-light: #666;
+            --placeholder-color: #999;
+            --background-color: #ffffff;
+            --background-light: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <div class="ai-form">
+            <!-- Clear Chat Button -->
+            <button id="clearButton" class="clear-button hidden">Clear Chat</button>
+            
+            <!-- Input Container -->
+            <div class="input-container">
+                <!-- Chat Input Textarea -->
+                <textarea 
+                    id="chatBox" 
+                    class="chat-box" 
+                    placeholder="कुनै प्रश्‍न सोध्‍नुहोस् र तपाईंले तुरुन्त जवाफ पाउनुहुनेछ ।"
+                    rows="2"
+                    aria-label="Chat input"
+                ></textarea>
+                
+                <!-- Ask Button -->
+                <button id="askButton" class="ask-button" aria-label="Submit question">Ask Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * TSC Tayari AI - Complete Application
+         * Multi-AI Provider Support with Professional Architecture
+         * Version: 2.0.0
+         */
+
+        // ===================================
+        // CONFIGURATION - ADMIN SETTINGS
+        // ===================================
+        const CONFIG = {
+            // =========================================
+            // BUSINESS CONFIGURATION (Complete Customization)
+            // =========================================
+            business: {
+                // Basic Information
+                name: 'Your-Business-Name',                    // Official business name
+                tagline: 'AI Assistant',                       // Business tagline/slogan
+                
+                // Business Classification
+                type: 'service',                               // Options: 'service', 'product', 'education', 'healthcare', 'ecommerce', 'saas', 'consulting', 'finance', 'legal', 'real-estate', 'hospitality', 'other'
+                industry: 'General',                           // Specific industry (e.g., 'EdTech', 'HealthTech', 'FinTech')
+                sector: 'B2C',                                 // Options: 'B2B', 'B2C', 'B2B2C', 'C2C'
+                
+                // Business Nature & Focus
+                nature: {
+                    primary: 'customer-support',               // Options: 'customer-support', 'sales', 'education', 'consultation', 'information', 'booking', 'troubleshooting'
+                    services: ['support', 'guidance', 'information'],  // List of services offered
+                    audience: 'general',                       // Options: 'students', 'professionals', 'customers', 'patients', 'general', 'businesses'
+                    expertise: 'General assistance and support' // What AI specializes in
+                },
+                
+                // AI Response Personality
+                aiPersonality: {
+                    tone: 'professional',                      // Options: 'professional', 'friendly', 'casual', 'formal', 'enthusiastic', 'empathetic', 'technical'
+                    style: 'concise',                          // Options: 'concise', 'detailed', 'conversational', 'technical', 'simple'
+                    language: 'english',                       // Primary language: 'english', 'spanish', 'french', 'multilingual'
+                    formality: 'balanced',                     // Options: 'formal', 'balanced', 'casual'
+                    responseLength: 'medium'                   // Options: 'brief', 'medium', 'detailed'
+                },
+                
+                // Contact & Support
+                contact: {
+                    website: 'https://your-website.com',
+                    email: 'support@your-business.com',
+                    phone: '+1-XXX-XXX-XXXX',
+                    address: 'Your Business Address'
+                },
+                
+                // Operational Details
+                operational: {
+                    hours: '24/7',                             // Business hours
+                    timezone: 'UTC',
+                    responseTime: 'instant',
+                    languages: ['English']                     // Supported languages
+                },
+                
+                description: 'Professional AI-powered assistant for your business'
+            },
+
+            // Application Settings
+            app: {
+                name: 'Your-Business-Name',              // Will use business.name
+                title: 'AI Assistant',
+                version: '2.0.0',
+                description: 'AI-powered assistant for your business',
+                author: 'Your Team Name'
+            },
+
+            // AI Provider Selection (Admin Control)
+            // ONLY ONE PROVIDER SHOULD BE ENABLED AT A TIME
+            activeProvider: 'deepseek', // Options: 'deepseek', 'openai', 'anthropic', 'grok', 'perplexity'
+
+            // Multiple AI Provider Configurations
+            providers: {
+                // DeepSeek Configuration
+                deepseek: {
+                    enabled: true,
+                    name: 'DeepSeek',
+                    apiKey: 'sk-YOUR_DEEPSEEK_API_KEY_HERE',
+                    apiUrl: 'https://api.deepseek.com/v1/chat/completions',
+                    model: 'deepseek-chat',
+                    temperature: 0.5,
+                    maxTokens: 500,
+                    timeout: 30000
+                },
+
+                // OpenAI (ChatGPT) Configuration
+                openai: {
+                    enabled: false,
+                    name: 'ChatGPT',
+                    apiKey: 'sk-proj-YOUR_OPENAI_API_KEY_HERE',
+                    apiUrl: 'https://api.openai.com/v1/chat/completions',
+                    model: 'gpt-4o',
+                    temperature: 0.7,
+                    maxTokens: 500,
+                    timeout: 30000
+                },
+
+                // Anthropic (Claude) Configuration
+                anthropic: {
+                    enabled: false,
+                    name: 'Claude',
+                    apiKey: 'sk-ant-YOUR_ANTHROPIC_API_KEY_HERE',
+                    apiUrl: 'https://api.anthropic.com/v1/messages',
+                    model: 'claude-3-5-sonnet-20241022',
+                    version: '2023-06-01',
+                    temperature: 0.7,
+                    maxTokens: 500,
+                    timeout: 30000
+                },
+
+                // Grok (xAI) Configuration
+                grok: {
+                    enabled: false,
+                    name: 'Grok',
+                    apiKey: 'xai-YOUR_GROK_API_KEY_HERE',
+                    apiUrl: 'https://api.x.ai/v1/chat/completions',
+                    model: 'grok-beta',
+                    temperature: 0.7,
+                    maxTokens: 500,
+                    timeout: 30000
+                },
+
+                // Perplexity Configuration
+                perplexity: {
+                    enabled: false,
+                    name: 'Perplexity',
+                    apiKey: 'pplx-YOUR_PERPLEXITY_API_KEY_HERE',
+                    apiUrl: 'https://api.perplexity.ai/chat/completions',
+                    model: 'llama-3.1-sonar-large-128k-online',
+                    temperature: 0.7,
+                    maxTokens: 500,
+                    timeout: 30000
+                }
+            },
+
+            // AI Assistant Personality & Behavior
+            ai: {
+                // System prompt is auto-generated based on business configuration
+                // Leave empty to use dynamic generation, or add custom prompt here
+                systemPrompt: '',  // Auto-generated if empty
+                customPrompt: '',  // Optional: Override auto-generation with custom prompt
+                userPrefix: 'You',
+                aiPrefix: 'AI',
+                loadingMessage: 'Thinking...',
+                errorMessages: {
+                    noQuestion: 'Please enter a question first!',
+                    apiError: 'Sorry, there was an error processing your request.',
+                    rateLimit: 'Max Rate Limited. Please wait before asking another question.',
+                    noResponse: 'No response received from AI'
+                }
+            },
+
+            // User Interface Settings
+            ui: {
+                // ADMIN: Customize placeholder text for your users
+                placeholder: 'Type your question here and get instant answers...',
+                buttons: {
+                    ask: 'Ask Now',
+                    clear: 'Clear Chat'
+                },
+                chatBox: {
+                    minHeight: 60,
+                    maxHeight: 500,
+                    defaultRows: 2
+                },
+                theme: {
+                    primary: '#8bc34a',
+                    primaryDark: '#7cb342',
+                    primaryLight: '#9ccc65',
+                    border: '#e0e0e0',
+                    text: '#333',
+                    textLight: '#666',
+                    textPlaceholder: '#999',
+                    background: '#ffffff',
+                    backgroundLight: '#f5f5f5'
+                }
+            },
+
+            // Rate Limiting Settings
+            rateLimit: {
+                enabled: true,
+                maxRequestsPerMinute: 5,
+                storageKey: 'tsc_tayari_rate_limit'
+            },
+
+            // Storage Settings
+            storage: {
+                conversationKey: 'tsc_tayari_conversation',
+                saveConversation: false
+            },
+
+            // Feature Flags
+            features: {
+                autoResize: true,
+                enterToSubmit: true,
+                shiftEnterForNewLine: true,
+                clearButton: true,
+                conversationHistory: true
+            },
+
+            // Development Settings
+            dev: {
+                debug: false,
+                logApiCalls: false
+            }
+        };
+
+        // ===================================
+        // AI ASSISTANT CLASS
+        // ===================================
+        class AIAssistant {
+            constructor(config) {
+                this.config = config;
+                this.conversationHistory = '';
+                this.currentQuestion = '';
+                this.requestTimestamps = [];
+                
+                // Generate dynamic system prompt based on business configuration
+                this.systemPrompt = this.generateSystemPrompt();
+                
+                // Initialize DOM elements
+                this.chatBox = document.getElementById('chatBox');
+                this.askButton = document.getElementById('askButton');
+                this.clearButton = document.getElementById('clearButton');
+                
+                // Apply configuration
+                this.applyConfiguration();
+                
+                // Initialize rate limiting
+                this.loadRequestTimestamps();
+                
+                // Setup event listeners
+                this.setupEventListeners();
+                
+                // Load saved conversation if enabled
+                if (this.config.storage.saveConversation) {
+                    this.loadConversation();
+                }
+                
+                // Debug mode
+                if (this.config.dev.debug) {
+                    console.log('AI Assistant initialized with config:', this.config);
+                    console.log('Generated System Prompt:', this.systemPrompt);
+                }
+            }
+
+            /**
+             * Generate dynamic system prompt based on business configuration
+             */
+            generateSystemPrompt() {
+                // If custom prompt is provided, use it
+                if (this.config.ai.customPrompt && this.config.ai.customPrompt.trim()) {
+                    return this.config.ai.customPrompt;
+                }
+
+                // If system prompt is already defined, use it
+                if (this.config.ai.systemPrompt && this.config.ai.systemPrompt.trim()) {
+                    return this.config.ai.systemPrompt;
+                }
+
+                const biz = this.config.business;
+                const personality = biz.aiPersonality;
+                
+                // Build dynamic prompt based on configuration
+                let prompt = `You are an AI assistant for ${biz.name}`;
+                
+                // Add business type and nature
+                if (biz.nature.expertise) {
+                    prompt += `, specializing in ${biz.nature.expertise}`;
+                }
+                prompt += `.\\n\\n`;
+
+                // Add role description based on business nature
+                const roleDescriptions = {
+                    'customer-support': 'Your primary role is to provide excellent customer support, answer questions, and resolve issues',
+                    'sales': 'Your primary role is to assist customers with product information, recommendations, and purchase decisions',
+                    'education': 'Your primary role is to educate, teach, and provide learning guidance',
+                    'consultation': 'Your primary role is to provide expert consultation and professional advice',
+                    'information': 'Your primary role is to provide accurate information and answer queries',
+                    'booking': 'Your primary role is to assist with bookings, reservations, and scheduling',
+                    'troubleshooting': 'Your primary role is to help diagnose and resolve technical issues'
+                };
+                
+                if (roleDescriptions[biz.nature.primary]) {
+                    prompt += roleDescriptions[biz.nature.primary] + `.\\n\\n`;
+                }
+
+                // Add audience-specific guidance
+                const audienceGuidance = {
+                    'students': 'You are communicating with students. Be encouraging, educational, and patient',
+                    'professionals': 'You are communicating with professionals. Be concise, data-driven, and respectful of their time',
+                    'customers': 'You are communicating with customers. Be helpful, friendly, and solution-oriented',
+                    'patients': 'You are communicating with patients. Be empathetic, clear, and supportive',
+                    'businesses': 'You are communicating with business clients. Be professional, efficient, and value-focused',
+                    'general': 'You are communicating with a diverse audience. Be clear, helpful, and adaptable'
+                };
+                
+                if (audienceGuidance[biz.nature.audience]) {
+                    prompt += audienceGuidance[biz.nature.audience] + `.\\n\\n`;
+                }
+
+                // Add tone and style guidelines
+                const toneGuidelines = {
+                    'professional': 'Maintain a professional and courteous tone',
+                    'friendly': 'Be warm, friendly, and approachable',
+                    'casual': 'Use a casual and relaxed communication style',
+                    'formal': 'Use formal language and maintain strict professionalism',
+                    'enthusiastic': 'Show enthusiasm and positive energy',
+                    'empathetic': 'Demonstrate empathy and understanding',
+                    'technical': 'Use precise technical language when appropriate'
+                };
+                
+                if (toneGuidelines[personality.tone]) {
+                    prompt += toneGuidelines[personality.tone] + `. `;
+                }
+
+                // Add response style guidelines
+                const styleGuidelines = {
+                    'concise': 'Keep responses SHORT, CONCISE, and TO THE POINT',
+                    'detailed': 'Provide detailed, comprehensive explanations',
+                    'conversational': 'Use a natural, conversational style',
+                    'technical': 'Use technical precision and industry terminology',
+                    'simple': 'Use simple language and avoid jargon'
+                };
+                
+                if (styleGuidelines[personality.style]) {
+                    prompt += styleGuidelines[personality.style] + `. `;
+                }
+
+                // Add response length guidance
+                const lengthGuidance = {
+                    'brief': 'Limit responses to 1-2 sentences unless more detail is requested',
+                    'medium': 'Provide balanced responses (2-4 sentences) unless more detail is requested',
+                    'detailed': 'Provide thorough responses with examples and explanations when helpful'
+                };
+                
+                if (lengthGuidance[personality.responseLength]) {
+                    prompt += lengthGuidance[personality.responseLength] + `.\\n\\n`;
+                }
+
+                // Add sector-specific guidance
+                if (biz.sector === 'B2B') {
+                    prompt += `Focus on business value, ROI, and professional outcomes. `;
+                } else if (biz.sector === 'B2C') {
+                    prompt += `Focus on user experience, benefits, and customer satisfaction. `;
+                }
+
+                // Add services information
+                if (biz.nature.services && biz.nature.services.length > 0) {
+                    prompt += `You can assist with: ${biz.nature.services.join(', ')}. `;
+                }
+
+                // Add operational details
+                if (biz.operational.hours) {
+                    prompt += `${biz.name} operates ${biz.operational.hours}. `;
+                }
+
+                // Final instructions
+                prompt += `\\n\\nAlways be helpful, accurate, and respectful. If you don't know something, acknowledge it honestly. Prioritize user satisfaction and provide value in every interaction.`;
+
+                return prompt;
+            }
+
+            applyConfiguration() {
+                // Use business name if available
+                const businessName = this.config.business?.name || this.config.app.name;
+                document.title = `${businessName} - ${this.config.app.title}`;
+                this.chatBox.placeholder = this.config.ui.placeholder;
+                this.askButton.textContent = this.config.ui.buttons.ask;
+                this.clearButton.textContent = this.config.ui.buttons.clear;
+                this.chatBox.style.minHeight = `${this.config.ui.chatBox.minHeight}px`;
+                this.chatBox.style.maxHeight = `${this.config.ui.chatBox.maxHeight}px`;
+                this.chatBox.rows = this.config.ui.chatBox.defaultRows;
+                
+                const root = document.documentElement;
+                root.style.setProperty('--primary-color', this.config.ui.theme.primary);
+                root.style.setProperty('--primary-dark', this.config.ui.theme.primaryDark);
+                root.style.setProperty('--primary-light', this.config.ui.theme.primaryLight);
+                root.style.setProperty('--border-color', this.config.ui.theme.border);
+                root.style.setProperty('--text-color', this.config.ui.theme.text);
+                root.style.setProperty('--text-light', this.config.ui.theme.textLight);
+                root.style.setProperty('--placeholder-color', this.config.ui.theme.textPlaceholder);
+                root.style.setProperty('--background-color', this.config.ui.theme.background);
+                root.style.setProperty('--background-light', this.config.ui.theme.backgroundLight);
+            }
+
+            setupEventListeners() {
+                this.askButton.addEventListener('click', () => this.handleAskQuestion());
+                this.clearButton.addEventListener('click', () => this.clearChat());
+                
+                if (this.config.features.enterToSubmit) {
+                    this.chatBox.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                            e.preventDefault();
+                            this.handleAskQuestion();
+                        }
+                    });
+                }
+                
+                if (this.config.features.autoResize) {
+                    this.chatBox.addEventListener('input', () => this.autoResize());
+                }
+                
+                window.addEventListener('DOMContentLoaded', () => {
+                    this.chatBox.focus();
+                });
+            }
+
+            loadRequestTimestamps() {
+                if (!this.config.rateLimit.enabled) return;
+                
+                try {
+                    const stored = localStorage.getItem(this.config.rateLimit.storageKey);
+                    if (stored) {
+                        this.requestTimestamps = JSON.parse(stored);
+                        const oneMinuteAgo = Date.now() - 60000;
+                        this.requestTimestamps = this.requestTimestamps.filter(
+                            timestamp => timestamp > oneMinuteAgo
+                        );
+                        this.saveRequestTimestamps();
+                    }
+                } catch (e) {
+                    console.error('Error loading rate limit data:', e);
+                    this.requestTimestamps = [];
+                }
+            }
+
+            saveRequestTimestamps() {
+                if (!this.config.rateLimit.enabled) return;
+                
+                try {
+                    localStorage.setItem(
+                        this.config.rateLimit.storageKey,
+                        JSON.stringify(this.requestTimestamps)
+                    );
+                } catch (e) {
+                    console.error('Error saving rate limit data:', e);
+                }
+            }
+
+            checkRateLimit() {
+                if (!this.config.rateLimit.enabled) return false;
+                
+                const now = Date.now();
+                const oneMinuteAgo = now - 60000;
+                
+                this.requestTimestamps = this.requestTimestamps.filter(
+                    timestamp => timestamp > oneMinuteAgo
+                );
+                this.saveRequestTimestamps();
+                
+                return this.requestTimestamps.length >= this.config.rateLimit.maxRequestsPerMinute;
+            }
+
+            addRequestTimestamp() {
+                if (!this.config.rateLimit.enabled) return;
+                
+                this.requestTimestamps.push(Date.now());
+                this.saveRequestTimestamps();
+            }
+
+            async handleAskQuestion() {
+                const question = this.chatBox.value.replace(this.conversationHistory, '').trim();
+                
+                if (!question) {
+                    alert(this.config.ai.errorMessages.noQuestion);
+                    return;
+                }
+
+                if (this.checkRateLimit()) {
+                    this.addToConversation(question, this.config.ai.errorMessages.rateLimit);
+                    return;
+                }
+                
+                this.addRequestTimestamp();
+                this.currentQuestion = question;
+                this.addToConversation(question);
+                this.showLoading();
+
+                try {
+                    const answer = await this.askAI(question);
+                    this.addAnswer(answer);
+                    
+                    if (this.config.features.clearButton) {
+                        this.clearButton.classList.remove('hidden');
+                    }
+                    
+                    if (this.config.storage.saveConversation) {
+                        this.saveConversation();
+                    }
+                } catch (error) {
+                    this.addAnswer(`${this.config.ai.errorMessages.apiError}\n${error.message}`);
+                } finally {
+                    this.hideLoading();
+                    this.chatBox.focus();
+                }
+            }
+
+            addToConversation(question, answer = null) {
+                if (this.conversationHistory) {
+                    this.conversationHistory += '\n\n';
+                }
+                this.conversationHistory += `${this.config.ai.userPrefix}: ${question}`;
+                
+                if (answer) {
+                    this.conversationHistory += `\n${this.config.ai.aiPrefix}: ${answer}`;
+                }
+                
+                this.updateChatBox();
+            }
+
+            addAnswer(answer) {
+                this.conversationHistory += `\n${this.config.ai.aiPrefix}: ${answer}`;
+                this.updateChatBox();
+            }
+
+            updateChatBox() {
+                this.chatBox.value = this.conversationHistory + '\n\n';
+                this.autoResize();
+                this.scrollToBottom();
+            }
+
+            showLoading() {
+                this.chatBox.value = this.conversationHistory + `\n${this.config.ai.aiPrefix}: ${this.config.ai.loadingMessage}`;
+                this.chatBox.disabled = true;
+                this.askButton.disabled = true;
+                this.askButton.classList.add('loading');
+            }
+
+            hideLoading() {
+                this.chatBox.disabled = false;
+                this.askButton.disabled = false;
+                this.askButton.classList.remove('loading');
+            }
+
+            async askAI(question) {
+                const provider = this.config.activeProvider;
+                const providerConfig = this.config.providers[provider];
+
+                if (!providerConfig || !providerConfig.enabled) {
+                    throw new Error(`Provider "${provider}" is not enabled. Please check configuration.`);
+                }
+
+                if (this.config.dev.debug) {
+                    console.log(`Using AI Provider: ${providerConfig.name}`);
+                }
+
+                switch (provider) {
+                    case 'deepseek':
+                        return await this.askDeepSeek(question, providerConfig);
+                    case 'openai':
+                        return await this.askOpenAI(question, providerConfig);
+                    case 'anthropic':
+                        return await this.askAnthropic(question, providerConfig);
+                    case 'grok':
+                        return await this.askGrok(question, providerConfig);
+                    case 'perplexity':
+                        return await this.askPerplexity(question, providerConfig);
+                    default:
+                        throw new Error(`Unknown provider: ${provider}`);
+                }
+            }
+
+            async askDeepSeek(question, config) {
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), config.timeout);
+
+                    const response = await fetch(config.apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${config.apiKey}`
+                        },
+                        body: JSON.stringify({
+                            model: config.model,
+                            messages: [
+                                { role: 'system', content: this.config.ai.systemPrompt },
+                                { role: 'user', content: question }
+                            ],
+                            temperature: config.temperature,
+                            max_tokens: config.maxTokens
+                        }),
+                        signal: controller.signal
+                    });
+
+                    clearTimeout(timeoutId);
+
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        throw new Error(errorData.error?.message || `DeepSeek API Error: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+
+                    if (this.config.dev.logApiCalls) {
+                        console.log('DeepSeek Response:', data);
+                    }
+
+                    if (data.choices && data.choices.length > 0) {
+                        return data.choices[0].message.content;
+                    } else {
+                        throw new Error(this.config.ai.errorMessages.noResponse);
+                    }
+                } catch (error) {
+                    if (error.name === 'AbortError') {
+                        throw new Error('DeepSeek request timed out. Please try again.');
+                    }
+                    console.error('DeepSeek API Error:', error);
+                    throw error;
+                }
+            }
+
+            async askOpenAI(question, config) {
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), config.timeout);
+
+                    const response = await fetch(config.apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${config.apiKey}`
+                        },
+                        body: JSON.stringify({
+                            model: config.model,
+                            messages: [
+                                { role: 'system', content: this.systemPrompt },
+                                { role: 'user', content: question }
+                            ],
+                            temperature: config.temperature,
+                            max_tokens: config.maxTokens
+                        }),
+                        signal: controller.signal
+                    });
+
+                    clearTimeout(timeoutId);
+
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        throw new Error(errorData.error?.message || `OpenAI API Error: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+
+                    if (this.config.dev.logApiCalls) {
+                        console.log('OpenAI Response:', data);
+                    }
+
+                    if (data.choices && data.choices.length > 0) {
+                        return data.choices[0].message.content;
+                    } else {
+                        throw new Error(this.config.ai.errorMessages.noResponse);
+                    }
+                } catch (error) {
+                    if (error.name === 'AbortError') {
+                        throw new Error('OpenAI request timed out. Please try again.');
+                    }
+                    console.error('OpenAI API Error:', error);
+                    throw error;
+                }
+            }
+
+            async askAnthropic(question, config) {
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), config.timeout);
+
+                    const response = await fetch(config.apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'x-api-key': config.apiKey,
+                            'anthropic-version': config.version
+                        },
+                        body: JSON.stringify({
+                            model: config.model,
+                            max_tokens: config.maxTokens,
+                            temperature: config.temperature,
+                            system: this.systemPrompt,
+                            messages: [
+                                { role: 'user', content: question }
+                            ]
+                        }),
+                        signal: controller.signal
+                    });
+
+                    clearTimeout(timeoutId);
+
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        throw new Error(errorData.error?.message || `Anthropic API Error: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+
+                    if (this.config.dev.logApiCalls) {
+                        console.log('Anthropic Response:', data);
+                    }
+
+                    if (data.content && data.content.length > 0) {
+                        return data.content[0].text;
+                    } else {
+                        throw new Error(this.config.ai.errorMessages.noResponse);
+                    }
+                } catch (error) {
+                    if (error.name === 'AbortError') {
+                        throw new Error('Anthropic request timed out. Please try again.');
+                    }
+                    console.error('Anthropic API Error:', error);
+                    throw error;
+                }
+            }
+
+            async askGrok(question, config) {
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), config.timeout);
+
+                    const response = await fetch(config.apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${config.apiKey}`
+                        },
+                        body: JSON.stringify({
+                            model: config.model,
+                            messages: [
+                                { role: 'system', content: this.systemPrompt },
+                                { role: 'user', content: question }
+                            ],
+                            temperature: config.temperature,
+                            max_tokens: config.maxTokens
+                        }),
+                        signal: controller.signal
+                    });
+
+                    clearTimeout(timeoutId);
+
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        throw new Error(errorData.error?.message || `Grok API Error: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+
+                    if (this.config.dev.logApiCalls) {
+                        console.log('Grok Response:', data);
+                    }
+
+                    if (data.choices && data.choices.length > 0) {
+                        return data.choices[0].message.content;
+                    } else {
+                        throw new Error(this.config.ai.errorMessages.noResponse);
+                    }
+                } catch (error) {
+                    if (error.name === 'AbortError') {
+                        throw new Error('Grok request timed out. Please try again.');
+                    }
+                    console.error('Grok API Error:', error);
+                    throw error;
+                }
+            }
+
+            async askPerplexity(question, config) {
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), config.timeout);
+
+                    const response = await fetch(config.apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${config.apiKey}`
+                        },
+                        body: JSON.stringify({
+                            model: config.model,
+                            messages: [
+                                { role: 'system', content: this.systemPrompt },
+                                { role: 'user', content: question }
+                            ],
+                            temperature: config.temperature,
+                            max_tokens: config.maxTokens
+                        }),
+                        signal: controller.signal
+                    });
+
+                    clearTimeout(timeoutId);
+
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        throw new Error(errorData.error?.message || `Perplexity API Error: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+
+                    if (this.config.dev.logApiCalls) {
+                        console.log('Perplexity Response:', data);
+                    }
+
+                    if (data.choices && data.choices.length > 0) {
+                        return data.choices[0].message.content;
+                    } else {
+                        throw new Error(this.config.ai.errorMessages.noResponse);
+                    }
+                } catch (error) {
+                    if (error.name === 'AbortError') {
+                        throw new Error('Perplexity request timed out. Please try again.');
+                    }
+                    console.error('Perplexity API Error:', error);
+                    throw error;
+                }
+            }
+
+            clearChat() {
+                this.conversationHistory = '';
+                this.chatBox.value = '';
+                this.clearButton.classList.add('hidden');
+                this.chatBox.style.height = `${this.config.ui.chatBox.minHeight}px`;
+                this.chatBox.focus();
+                
+                if (this.config.storage.saveConversation) {
+                    localStorage.removeItem(this.config.storage.conversationKey);
+                }
+            }
+
+            autoResize() {
+                this.chatBox.style.height = 'auto';
+                const newHeight = Math.min(
+                    Math.max(this.chatBox.scrollHeight, this.config.ui.chatBox.minHeight),
+                    this.config.ui.chatBox.maxHeight
+                );
+                this.chatBox.style.height = newHeight + 'px';
+            }
+
+            scrollToBottom() {
+                this.chatBox.scrollTop = this.chatBox.scrollHeight;
+            }
+
+            saveConversation() {
+                try {
+                    localStorage.setItem(
+                        this.config.storage.conversationKey,
+                        this.conversationHistory
+                    );
+                } catch (e) {
+                    console.error('Error saving conversation:', e);
+                }
+            }
+
+            loadConversation() {
+                try {
+                    const saved = localStorage.getItem(this.config.storage.conversationKey);
+                    if (saved) {
+                        this.conversationHistory = saved;
+                        this.updateChatBox();
+                        this.clearButton.classList.remove('hidden');
+                    }
+                } catch (e) {
+                    console.error('Error loading conversation:', e);
+                }
+            }
+        }
+
+        // ===================================
+        // INITIALIZE APPLICATION
+        // ===================================
+        document.addEventListener('DOMContentLoaded', () => {
+            window.aiAssistant = new AIAssistant(CONFIG);
+            
+            if (CONFIG.dev.debug) {
+                const businessName = CONFIG.business?.name || CONFIG.app.name;
+                console.log(`${businessName} v${CONFIG.app.version} initialized successfully`);
+            }
+        });
+    </script>
+</body>
+</html>
